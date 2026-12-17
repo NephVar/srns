@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>SRNS — NephVar Precision Medicine Initiative</title>
+
+<meta name="description" content="Genotype-phenotype correlations of monogenic genes causing steroid-resistant nephrotic syndrome.">
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'Syne', system-ui, sans-serif;
+    --mono: 'DM Mono', ui-monospace, monospace;
+
+    --accent: #1f6fa8;
+    --ink: #16202b;
+    --soft: #5d6b78;
+    --faint: #8a96a3;
+    --line: #e6e9ee;
+    --bg: #fbfaf7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+    max-width: 1020px;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0 auto;
+    padding: 32px 22px 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* Navigation */
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 19px;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    font: 400 31px/.95 var(--serif);
+    color: var(--ink);
+}
+
+.brand span {
+    font-style: italic;
+    color: var(--accent);
+}
+
+.navlinks {
+    display: flex;
+    gap: 21px;
+    font: 400 11px var(--mono);
+}
+
+.navlinks a:hover {
+    text-decoration: underline;
+}
+
+/* Header */
+
+.hero {
+    padding: 40px 0 31px;
+}
+
+.kicker {
+    font: 400 11px var(--mono);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 13px;
+}
+
+h1 {
+    font: 400 64px/.95 var(--serif);
+    letter-spacing: -.01em;
+    margin: 0;
+}
+
+.tag {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    margin: 17px 0 0;
+    max-width: 690px;
+}
+
+/* Gene cards */
+
+.directory {
+    margin-top: 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 24px 24px 22px;
+    overflow: hidden;
+
+    transition:
+        transform .16s ease,
+        box-shadow .16s ease,
+        border-color .16s ease;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--accent);
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 38px rgba(20,30,45,.13);
+    border-color: #cdd9e4;
+}
+
+.gene {
+    font: 400 36px/1 var(--serif);
+    margin: 0 0 6px;
+}
+
+.name {
+    color: var(--soft);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.cardstats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 21px 0 19px;
+    padding: 15px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.cardstats strong {
+    display: block;
+    font: 400 26px/1 var(--serif);
+}
+
+.cardstats span {
+    color: var(--soft);
+    font: 400 10px/1.5 var(--mono);
+}
+
+.cta {
+    color: var(--accent);
+    font: 400 12px var(--mono);
+    letter-spacing: .04em;
+    margin-top: auto;
+}
+
+/* Footer */
+
+.foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: auto;
+    padding-top: 45px;
+    color: var(--faint);
+    font: 400 11px/1.8 var(--mono);
+}
+
+/* Mobile layout */
+
+@media (max-width: 640px) {
+
+    .wrap {
+        padding-top: 22px;
+    }
+
+    .hero {
+        padding-top: 34px;
+    }
+
+    h1 {
+        font-size: 52px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .card {
+        transition: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="wrap">
+
+    <nav class="nav" aria-label="Main navigation">
+
+        <a class="brand" href="/" aria-label="NephVar home">
+            Neph<span>Var</span>
+        </a>
+
+        <div class="navlinks">
+            <a href="/">Home</a>
+            <a href="/dictionary/">Dictionary</a>
+        </div>
+
+    </nav>
+
+    <header class="hero">
+
+        <p class="kicker">
+            Precision Medicine Initiative
+        </p>
+
+        <h1>SRNS</h1>
+
+        <p class="tag">
+            Genotype-phenotype correlations of monogenic genes causing steroid-resistant nephrotic syndrome.
+        </p>
+
+    </header>
+
+    <section class="directory" aria-label="SRNS gene profiles">
+
+        <div class="grid" id="gene-grid">
+
+            <!-- CD2AP -->
+
+            <a class="card"
+               href="CD2AP.html"
+               data-gene="CD2AP"
+               data-name="CD2-associated protein"
+               data-records="48"
+               data-publications="20">
+
+                <h2 class="gene">CD2AP</h2>
+
+                <p class="name">
+                    CD2-associated protein
+                </p>
+
+                <div class="cardstats">
+
+                    <div>
+                        <strong>48</strong>
+                        <span>Individual records</span>
+                    </div>
+
+                    <div>
+                        <strong>20</strong>
+                        <span>Publications</span>
+                    </div>
+
+                </div>
+
+                <span class="cta">
+                    Open gene profile &rarr;
+                </span>
+
+            </a>
+
+            <!-- Add subsequent gene cards here -->
+
+        </div>
+
+    </section>
+
+    <footer class="foot">
+
+        <span>
+            &copy; NephVar Precision Medicine Initiative.
+        </span>
+
+    </footer>
+
+</main>
+
+</body>
+</html>
